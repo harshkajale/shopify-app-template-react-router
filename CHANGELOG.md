@@ -1,5 +1,8 @@
 # @shopify/shopify-app-template-react-router
 
+## 2026.12.11
+- Require Node.js 22.20 or later on the 22.x line, or Node.js 24.5 or later, as `main-cli` does since [#323](https://github.com/Shopify/shopify-app-template-react-router/pull/323). These are the first releases built on OpenSSL 3.5, so the app's TLS connections can use post-quantum key exchange (`X25519MLKEM768`). Node.js 22.12 to 22.19, 23.x and 24.0 to 24.4 are no longer accepted.
+
 ## 2026.10.09
 - [#295](https://github.com/Shopify/shopify-app-template-react-router/pull/295) - Update API version to 2026-10. Apps created from this template previously targeted 2025-10, which predates newer Admin API fields such as the `changeFromQuantity` compare-and-swap argument on inventory quantity mutations (available from 2026-01).
 
