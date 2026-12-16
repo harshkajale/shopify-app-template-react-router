@@ -1,0 +1,70 @@
+{%- comment -%}
+  Bundle Builder storefront block.
+  Fetches active bundles from the app proxy and lets customers add them to the cart.
+{%- endcomment -%}
+
+<div
+  class="bb-widget"
+  data-bundle-widget
+  data-proxy="/apps/bundle-builder"
+  data-open-cart="{{ block.settings.open_cart }}"
+  data-match-product="{{ block.settings.match_current_product }}"
+  data-show-images="{{ block.settings.show_images }}"
+  data-button-label="{{ block.settings.button_label | escape }}"
+  {% if product %}data-product-id="{{ product.id }}"{% endif %}
+>
+  {%- if block.settings.heading != blank -%}
+    <h2 class="bb-widget__heading">{{ block.settings.heading | escape }}</h2>
+  {%- endif -%}
+  {%- if block.settings.subheading != blank -%}
+    <p class="bb-widget__subheading">{{ block.settings.subheading | escape }}</p>
+  {%- endif -%}
+  <div class="bb-widget__list" data-bundle-list>
+    <p class="bb-widget__status">Loading bundles…</p>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Bundle Builder",
+  "target": "content",
+  "stylesheet": "bundle-widget.css",
+  "javascript": "bundle-widget.js",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "Add bundle to cart"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_images",
+      "label": "Show product images",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "match_current_product",
+      "label": "Only show bundles that include the current product",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "open_cart",
+      "label": "Open the cart after adding a bundle",
+      "default": true
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,33 @@
+query CartInput {
+  cart {
+    lines {
+      id
+      quantity
+      cost {
+        subtotalAmount {
+          amount
+        }
+      }
+      merchandise {
+        ... on ProductVariant {
+          id
+          product {
+            id
+          }
+        }
+      }
+      bundleGroup: attribute(key: "_bundle_group") {
+        value
+      }
+      bundleQty: attribute(key: "_bundle_qty") {
+        value
+      }
+    }
+  }
+  discount {
+    discountClasses
+    metafield(namespace: "$app", key: "bundle-discount-config") {
+      jsonValue
+    }
+  }
+}

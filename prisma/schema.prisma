@@ -32,3 +32,85 @@ model Session {
   refreshToken        String?
   refreshTokenExpires DateTime?
 }
+
+model Bundle {
+  id          String       @id @default(cuid())
+  shop        String
+  title       String
+  description String?
+  // "fixed" | "mix_and_match"
+  type        String       @default("fixed")
+  // "draft" | "active" | "archived"
+  status      String       @default("draft")
+  // quantity rules
+  minQuantity Int          @default(1)
+  maxQuantity Int?
+  // cap on how many of any one product a shopper can pick (1 = unique products only)
+  maxPerItem  Int?
+  // discount engine: "none" | "percentage" | "fixed" | "tiered"
+  discountType        String  @default("none")
+  // percentage (0-100) or fixed amount, depending on discountType
+  discountValue       Float?
+  // JSON array of tiers: [{ "minQuantity": number, "percentage": number }]
+  discountTiers       String?
+  // storefront widget appearance (see app/lib/widget-options.ts)
+  widgetStyle String @default("card")
+  // A preset key (see app/lib/widget-options.ts) or a custom "#rrggbb" colour
+  accentColor String @default("yellow")
+  // "builder" | "inline", used by mix-and-match bundles
+  layout      String @default("builder")
+  // Shopify automatic discount GID once synced
+  automaticDiscountId String?
+  // schedule window (null = unbounded)
+  startsAt            DateTime?
+  endsAt              DateTime?
+  items       BundleItem[]
+  events      BundleEvent[]
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+
+  @@index([shop])
+}
+
+model BundleItem {
+  id           String  @id @default(cuid())
+  bundleId     String
+  bundle       Bundle  @relation(fields: [bundleId], references: [id], onDelete: Cascade)
+  productId    String
+  variantId    String?
+  productTitle String
+  variantTitle String?
+  imageUrl     String?
+  price        String?
+  // default quantity in a fixed bundle
+  quantity     Int     @default(1)
+  // per-item limits used by mix-and-match bundles
+  minQuantity  Int     @default(1)
+  maxQuantity  Int?
+  position     Int     @default(0)
+
+  @@index([bundleId])
+}
+
+model BundleEvent {
+  id        String   @id @default(cuid())
+  bundleId  String
+  bundle    Bundle   @relation(fields: [bundleId], references: [id], onDelete: Cascade)
+  shop      String
+  // "view" | "add_to_cart"
+  type      String
+  // cart value for add_to_cart events
+  value     Float?
+  // number of items in an add_to_cart event
+  items     Int?
+  createdAt DateTime @default(now())
+
+  @@index([shop, type, createdAt])
+  @@index([bundleId])
+}
+
+model ShopStatus {
+  shop         String   @id
+  // last time the storefront widget called the app proxy
+  widgetSeenAt DateTime
+}

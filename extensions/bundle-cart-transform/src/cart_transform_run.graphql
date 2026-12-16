@@ -1,0 +1,25 @@
+query CartTransformRunInput {
+  cart {
+    lines {
+      id
+      quantity
+      merchandise {
+        ... on ProductVariant {
+          id
+          product {
+            id
+          }
+        }
+      }
+      bundleGroup: attribute(key: "_bundle_group") {
+        value
+      }
+      bundleParent: attribute(key: "_bundle_parent_variant") {
+        value
+      }
+      bundleTitle: attribute(key: "_bundle_title") {
+        value
+      }
+    }
+  }
+}
